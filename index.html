@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12月壽星優惠地圖｜北部慶生指南 2026</title>
+<style>
+:root{
+  --bg:#0f1117;--card:#1a1e2a;--card2:#222738;--txt:#e8eaf2;--sub:#9aa3b8;
+  --gold:#f5c453;--pink:#ff6b9d;--green:#4ade80;--blue:#60a5fa;--line:#2c3347;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#1b1230 0%,#2d1b4e 45%,#4a1f3d 100%);padding:44px 20px 30px;text-align:center;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(26px,5vw,40px);letter-spacing:2px}
+header h1 .cake{font-size:1.1em}
+header .sub{color:#d8c9f0;margin-top:10px;font-size:15px}
+header .bday{display:inline-block;margin-top:14px;background:rgba(245,196,83,.15);border:1px solid var(--gold);color:var(--gold);padding:6px 18px;border-radius:999px;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:0 0 22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 22px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--gold)}
+.stat span{font-size:12px;color:var(--sub)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5;border-bottom:1px solid var(--line)}
+.filters button{background:var(--card);color:var(--sub);border:1px solid var(--line);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px;font-family:inherit;transition:.15s}
+.filters button:hover{color:var(--txt);border-color:var(--gold)}
+.filters button.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.search{max-width:420px;margin:14px auto 4px;position:sticky;top:56px;z-index:4}
+.search input{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);padding:11px 16px;border-radius:999px;font-size:14px;outline:none}
+.search input:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:.15s}
+.card:hover{border-color:#4a5578;transform:translateY(-2px)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card h3{font-size:17px}
+.tag{flex-shrink:0;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:700;white-space:nowrap}
+.tag.food{background:rgba(255,107,157,.15);color:var(--pink)}
+.tag.shop{background:rgba(96,165,250,.15);color:var(--blue)}
+.tag.drug{background:rgba(74,222,128,.15);color:var(--green)}
+.tag.drink{background:rgba(245,196,83,.15);color:var(--gold)}
+.tag.fun{background:rgba(192,132,252,.18);color:#c084fc}
+.tag.mall{background:rgba(251,146,60,.16);color:#fb923c}
+.tag.travel{background:rgba(45,212,191,.16);color:#2dd4bf}
+.deal{font-size:14.5px}
+.deal strong{color:var(--gold)}
+.meta{font-size:12.5px;color:var(--sub)}
+.meta p{margin-top:2px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.badge{font-size:11px;padding:2px 9px;border-radius:6px;background:var(--card2);color:var(--sub);border:1px solid var(--line)}
+.badge.day{color:#fca5a5;border-color:#7f1d1d}
+.badge.month{color:#93c5fd;border-color:#1e3a5f}
+.badge.north{color:#86efac;border-color:#14532d}
+.badge.member{color:#fcd34d;border-color:#713f12}
+.star{color:var(--gold);font-size:13px}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:30px 16px 46px;border-top:1px solid var(--line);max-width:900px;margin:0 auto;line-height:1.9}
+footer a{color:var(--blue)}
+#count{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="cake">🎂</span> 12月壽星優惠地圖</h1>
+  <div class="sub">北部慶生指南 ｜ 飯店吃到飽・餐飲・電商數位通路・藥妝・手搖・樂園娛樂</div>
+  <div class="bday">🎉 壽星生日：12 月 4 日 ｜ 資料查證：2026/12/04</div>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><b id="count">0</b><span>筆優惠</span></div>
+    <div class="stat"><b id="cdays">0</b><span>12月可用天數</span></div>
+    <div class="stat"><b>27</b><span>天內效期倒數（至12/31）</span></div>
+  </div>
+  <div class="filters" id="filters">
+    <button class="on" data-c="all">全部</button>
+    <button data-c="food">🍽️ 吃到飽・餐飲</button>
+    <button data-c="shop">🛒 電商・數位通路</button>
+    <button data-c="drug">💄 藥妝</button>
+    <button data-c="drink">🧋 手搖・咖啡・甜點</button>
+    <button data-c="fun">🎢 樂園・電影・KTV</button>
+    <button data-c="mall">🏬 百貨</button>
+    <button data-c="travel">🏨 旅遊・交通</button>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="🔍 搜尋品牌、關鍵字（例：免費、買一送一、85折…）"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>
+  ⚠️ 優惠內容、效期與條件可能隨時變更，使用前請以各品牌官網／門市公告為準。多數優惠須出示有出生日期的證件（身分證／健保卡），會員類須提前完成註冊並填對生日資料。<br>
+  「當日壽星」＝限 12/4 當天；「當月壽星」＝12月內任一天可用。星標 ⭐ = 編輯強力推薦。<br>
+  彙整來源：各品牌官網、美人圈、Storm、食尚玩家、好康情報誌、大叔看電影、dealy 等公開資訊（2026/11–12 查證）。
+</footer>
+<script>
+const DEALS=[
+// ===== 吃到飽・餐飲 =====
+{c:"food",n:"台北君悅 凱菲屋",d:"當月壽星 <strong>4 人同行，壽星本人餐費全免</strong>（午／晚餐／下午茶指定餐期皆適用）",m:"活動至 12/31・服務費另計・需訂位",b:["month","north"],s:1},
+{c:"food",n:"美福大飯店 彩匯自助餐廳",d:"4 位成人同行（含當月壽星）<strong>壽星免費</strong>，午晚餐時段",m:"10% 服務費另計・當日出示證件",b:["month","north"],s:1},
+{c:"food",n:"茹曦酒店 Sunny Buffet（中山）",d:"平日：<strong>2 人同行壽星半價／4 人同行壽星免費</strong>（擇一）",m:"至 12/31・國定假日及 12/24 不適用・提前一天訂位",b:["month","north"],s:1},
+{c:"food",n:"JR東日本大飯店 鉑麗安（信義）",d:"4 人同行當月壽星<strong>免費</strong>（午餐／晚餐皆可）",m:"至 12/30・12/24–27 除外・壽星付1成服務費",b:["month","north"]},
+{c:"food",n:"遠東香格里拉 遠東Café（信義）",d:"生日<strong>當日全桌 8 折</strong>、當月全桌 85 折（2–10 位同桌、當月回訪不限次）",m:"需 3 天前訂位註解生日優惠・12/24、12/31 不適用・12/21 起採假日價",b:["day","month","north"],s:1},
+{c:"food",n:"台北花園酒店 饗聚廚房",d:"4 位成人同行<strong>當日壽星免費</strong>，或當月壽星 7 折（擇一）＋<strong>贈主廚生日蛋糕</strong>",m:"至 12/31・PRIME ONE 牛排館當日壽星贈蛋糕、8–10 位包廂升等",b:["day","month","north"],s:1},
+{c:"food",n:"台北凱撒大飯店",d:"當月壽星 4 人同行<strong>1 人免費</strong>",m:"出示證件・服務費另計",b:["month","north"]},
+{c:"food",n:"漢來海港（天母店等）",d:"生日<strong>當日</strong>壽星本人平日 8 折／假日 85 折（＋10%）",m:"限本人・漢來美食會員另領生日禮（咖啡／環保吸管）",b:["day","north"]},
+{c:"food",n:"喜來登 十二廚（西門）",d:"當月壽星本人用餐折扣",m:"依官網公告・出示證件",b:["month","north"]},
+{c:"food",n:"饗賓集團（饗食天堂／果然匯／朵頤／開飯川食堂等 7 品牌）",d:"iEAT 會員生日當月<strong>點數 2 倍送</strong>＋各品牌<strong>生日 96 折券</strong>各一張＋生日獻禮兌換券",m:"北部門市直營店適用・結帳出示 APP 條碼",b:["month","member","north"]},
+{c:"food",n:"王品集團（王品牛排／西堤／夏慕尼／陶板屋／原燒／聚／青花驕等）",d:"王品瘋美食會員：12月壽星券自動派送「我的票匣」，<strong>單客套餐 85–90 折</strong>＋生日小禮；西堤贈慶生蛋糕＋免費照片",m:"每月約 25 日派送次月壽星券・當月新會員註冊即發",b:["month","member","north"]},
+{c:"food",n:"金色三麥",d:"當月壽星優惠（滿額贈啤酒／蛋糕券；6吋蛋糕提前3天訂）",m:"出示證件・依門市公告",b:["month","north"]},
+{c:"food",n:"屋馬燒肉",d:"當月壽星专属優惠＋燒肉蛋糕招待",m:"加入會員・依官方 FB/APP 券",b:["month","member","north"]},
+{c:"food",n:"牛角日本燒肉",d:"當月壽星優惠券（會員 APP 派券）",m:"加入牛角會員",b:["month","member","north"]},
+{c:"food",n:"瓦城／涓豆腐／萬客什鍋",d:"會員生日當月折扣券・壽星招待",m:"加入品牌會員",b:["month","member","north"]},
+{c:"food",n:"瀧厚炙燒熟成牛排",d:"當月壽星加入會員：<strong>點主餐送豬排（升級雙拼）</strong>",m:"12月壽星限12月使用（至 12/31）",b:["month","member","north"]},
+{c:"food",n:"聚北海道鍋物",d:"憑瘋美食生日券單人套餐 88 折；生日<strong>當日</strong>內用打卡贈「富士肉肉山」",m:"服務費另計",b:["day","month","member","north"]},
+{c:"food",n:"默爾 Moer（義麵／披薩）",d:"Ocard 當月壽星<strong>義大利麵買一送一</strong>",m:"平日週一至週四・北部門市",b:["month","member","north"]},
+{c:"food",n:"GIMME（新光三越A8・地中海料理）",d:"新開幕會員 9 折，滿千贈 88 折回訪券（一般優惠，壽星加碼首選）",m:"至 12/13",b:["north","member"]},
+{c:"food",n:"福勝亭炸豬排",d:"壽星消費滿 $220 <strong>贈黃金脆薯</strong>",m:"至 12/6・憑身分證",b:["day","north"]},
+{c:"food",n:"古拉爵 Café Grazie",d:"當月壽星點主菜贈 100 元甜點；<strong>當日壽星</strong>贈 130 元甜點＋120 元特調",m:"內用・出示證件",b:["day","month","north"]},
+// ===== 電商・數位通路 =====
+{c:"shop",n:"momo 購物網",d:"當月壽星專屬賣場<strong>生日折扣券</strong>（例：滿 1,580 折 181，每月輪動）",m:"momo會員於會員中心／生日優惠頁領券",b:["month","member"],s:1},
+{c:"shop",n:"Yahoo 購物中心",d:"會員生日禮：卡友<strong>生日購物金</strong>＋平台生日慶檔期券（YVIP／聯名卡加碼）",m:"至会员中心「我的優惠券」確認・生日資料需正確",b:["month","member"]},
+{c:"shop",n:"PChome 24h",d:"P幣會員生日月不定期<strong>生日折扣碼／P幣加碼</strong>＋每月 8/9、9/9 等檔期券可疊",m:"上站「我的優惠券匣」查核・以當期活動頁為準",b:["month","member"]},
+{c:"shop",n:"蝦皮購物",d:"會員生日禮券（折扣碼／免運券，依 APP 推播）＋ 12/12 年終大促壽星疊券",m:"蝦皮 APP 優惠券中樞查看",b:["month","member"]},
+{c:"shop",n:"康是美 cosmed（數位通路同享）",d:"生日當月 <strong>5 號 OPENPOINT 點數 30 倍送</strong>（≈9.9% 回饋，等於約 9 折）",m:"12/5（六）當天・須先開卡並登記生日・與週二6倍擇優不累計算",b:["month","member"],s:1},
+{c:"shop",n:"屈臣氏 Watsons（門市＋官網APP）",d:"生日當月自動發<strong>電子折價券：寵i會員 9 折（折上限300）／點金VIP 85 折（折上限500）</strong>",m:"開卡須於上個月（11月）25 號前完成・App 電子錢包領券",b:["month","member"],s:1},
+{c:"shop",n:"寶雅 POYA",d:"會員生日月生日券／點數加值",m:"加入寶雅會員填生日",b:["month","member"]},
+{c:"shop",n:"台北捷運 Go",d:"壽星生日禮：生日當月捷運商品館消費<strong>滿 500 享 9 折</strong>",m:"2026/6–2027/5・須為北捷Go會員",b:["month","member","north"]},
+// ===== 手搖・咖啡・甜點 =====
+{c:"drink",n:"星巴克",d:"金星／玉星會籍<strong>生日當月免費中杯飲品或蛋糕</strong>（Stars Rewards 生日禮）",m:"須 Stars 會員且生日資料正確・當月有效",b:["month","member"],s:1},
+{c:"drink",n:"UG 奶茶",d:"LINE 會員生日當月<strong>「三窨十五茉UG奶茶」買一送一</strong>",m:"LINE會員派券",b:["month","member"],s:1},
+{c:"drink",n:"大茗本位製茶堂",d:"生日禮<strong>免費招待飲品</strong>（蘋果玉露青／酪梨奶蓋冬瓜露，憑 Ocard＋LINE 券）",m:"Ocard＋LINE 會員",b:["month","member"]},
+{c:"drink",n:"再睡5分鐘",d:"當月壽星<strong>飲品買一送一券</strong>",m:"生日前 10 天內完成註冊即自動派券",b:["month","member"]},
+{c:"drink",n:"季緣",d:"Ocard 當月壽星<strong>手搖買一送一</strong>",m:"Ocard 領券",b:["month","member"]},
+{c:"drink",n:"鮮茶道／茶聚／龍角／MATEAS 等",d:"Ocard 會員生日買一送一（同品項／指定品）",m:"Ocard 領券・北部門市適用",b:["month","member"]},
+{c:"drink",n:"LADY M（遠百信義店）",d:"當月壽星任選<strong>蛋糕＋飲料 85 折</strong>，當月不限次數；生日<strong>當日</strong>消費點數 2 倍",m:"出示證件・每次限購一組",b:["day","month","north"],s:1},
+{c:"drink",n:"beard papa's 泡芙",d:"會員生日依等級<strong>免費贈泡芙</strong>（新手單筆買2顆贈1顆／大師直接免費換）",m:"出示會員・北門市多間",b:["month","member","north"]},
+{c:"drink",n:"必勝客＋肯德基",d:"PK雙饗卡會員生日禮金：<strong>必勝客 $50＋肯德基 $50 折價券</strong>（滿79現折）",m:"PK雙饗卡當月領取",b:["month","member"]},
+{c:"drink",n:"阿仁牛軋糖",d:"會員<strong>超值包買一送一</strong>（常規口味）",m:"本人帶證件至直營門市領取・當月領完",b:["month","member","north"]},
+// ===== 樂園・電影・KTV =====
+{c:"fun",n:"劍湖山世界",d:"<strong>當日壽星 $100、當月壽星 $399</strong> 全日暢玩（原價1,299）",m:"至 2026/12/31・限本人・現場購票・帶身分證（國曆 12/4 當天去＝$100！）",b:["day","month"],s:1},
+{c:"fun",n:"六福村主題樂園（新竹）",d:"當月壽星（或生肖屬馬）<strong>本人 $690</strong>，同行親友 4 位各 $799",m:"至 12/30・現場購票出示證件・使用次數不限",b:["month"],s:1},
+{c:"fun",n:"麗寶樂園（台中）",d:"當月壽星水陸擇一<strong>本人 $650</strong>、親友 $799；水陸聯票 $999",m:"至 12/31・現場購票",b:["month"]},
+{c:"fun",n:"義大遊樂世界（高雄）",d:"當日壽星 $199／當月壽星 $666",m:"至 12/31・15:30 前入園・當月券不適用3天以上連假",b:["day","month"]},
+{c:"fun",n:"威秀影城",d:"白金影迷<strong>生日免費電影票 1 張</strong>＋黃金影迷可樂爆米花禮（12/1 入帳）",m:"iShow 會員・生日禮限當月使用",b:["month","member"],s:1},
+{c:"fun",n:"國賓影城",d:"訂閱會員生日禮：订票抵用券＋餐飲券（VIP以上）",m:"「國賓看電影」APP・年費600元・網路訂票免手續費",b:["month","member"]},
+{c:"fun",n:"in89 豪華影城（板橋）",d:"會員依卡別<strong>免費電影票＋禮品</strong>",m:"須生日前一個月完成入會",b:["month","member","north"]},
+{c:"fun",n:"美麗華影城（中山）",d:"當月壽星兌換<strong>小爆米花一份</strong>",m:"會員出示證件",b:["month","member","north"]},
+{c:"fun",n:"好樂迪 KTV",d:"全民壽星優惠方案；威力卡友<strong>免費升等包廂＋滷味拼盤＋$500 E禮券</strong>",m:"當月・免會員（卡友加碼）",b:["month","north"],s:1},
+{c:"fun",n:"錢櫃 KTV",d:"當月壽星<strong>包廂費 4H/1,099 元</strong>；PARTY卡友加碼贈炸物＋$500 E禮券",m:"週五16:00–週日15:59 進場為 1,899・線上預約",b:["month","north"]},
+{c:"fun",n:"星聚點 KTV",d:"壽星本人訂位<strong>贈玫瑰＋生日秀＋炸點雙拼／歡樂壺</strong>",m:"生日前月21日–次月10日・免會員",b:["month","north"]},
+{c:"fun",n:"Pokémon Center TAIPEI（西門）",d:"生日當月到店領<strong>遊戲寶可夢序號生日禮</strong>",m:"免會員・本人到店",b:["month","north"]},
+{c:"fun",n:"放樂工作室密室逃脫（台北館）",d:"生日<strong>當日壽星本人免費</strong>玩",m:"12/4 當天・官網預約",b:["day","north"],s:1},
+{c:"fun",n:"自己做烘焙俱樂部",d:"生日當日壽星<strong>免費做自己的生日蛋糕</strong>",m:"官網預約・北區門市",b:["day","north"]},
+// ===== 百貨 =====
+{c:"mall",n:"新光三越（信義新天地等）",d:"12月貴賓卡會員<strong>壽星生日專屬禮遇</strong>（skm points 加贈／生日禮兌換）",m:"新光三越 APP 注册会员＋確認生日資料",b:["month","member","north"],s:1},
+{c:"mall",n:"台北101 購物中心",d:" birthday 當月會員生日禮＋消費滿額禮（與週年慶加值檔期錯開但活動仍在）",m:"101聯名卡回饋最高13%・會員中心兌換",b:["month","member","north"]},
+{c:"mall",n:"遠東SOGO 天母店",d:"天母館<strong>週年慶 12/2–12/13 進行中</strong>＋遠東SOGO會員生日當月點數／禮券加值",m:"HAPPY GO／SOGO membership・生日月生日禮",b:["month","member","north"]},
+{c:"mall",n:"微風百貨（南山／信義／松高）",d:"微風会员生日當月酬賓點數加贈・生日禮兌換",m:"微風會員・貴賓廳兌換",b:["month","member","north"]},
+{c:"mall",n:"星展信用卡×百貨生日加碼",d:"當月壽星持星展卡＋百貨會員於台北101／三創／美麗華／明曜單筆滿 $2,000，<strong>再回饋 $100</strong>（可疊百貨檔期禮）",m:"活動至 12/31・消費當日憑證件兌換・限實體卡・限量",b:["month","north"]},
+// ===== 旅遊・交通 =====
+{c:"travel",n:"觀光署 國旅生日券",d:"12月壽星上官網登錄抽<strong>住宿生日券 $1,200</strong>（每月抽出1,000名），可與平日住宿優惠（第1晚800＋第2晚1,200）疊加",m:"12月壽星於國旅平台登錄・最高單趟省 5,200",b:["month"],s:1},
+{c:"travel",n:"福容大飯店（台北一館）",d:"福容家 APP 當月壽星<strong>住宿 $555 折抵</strong>＋壽星餐饮優惠",m:"福容家會員・官方會員管道訂房",b:["month","member","north"]},
+{c:"travel",n:"台北晶華酒店",d:"12月壽星專案：三燔／ROBIN'S 鐵板燒等餐券與住房生日禮遇",m:"官網生日優惠頁・訂位出示證件",b:["month","north"]},
+{c:"travel",n:"台北福華大飯店",d:"壽星饗樂優惠（西苑／燕翼堂當月折扣）＋福華名品會員生日禮",m:"會員・依官網公告",b:["month","member","north"]},
+];
+const CATNAME={food:"吃到飽・餐飲",shop:"電商・數位通路",drug:"藥藥妝",drink:"手搖・咖啡・甜點",fun:"樂園・電影・KTV",mall:"百貨",travel:"旅遊・交通"};
+const BADGE={day:"當日壽星限定",month:"當月壽星",north:"北部可玩",member:"需會員"};
+const grid=document.getElementById('grid');
+let cur='all',kw='';
+function render(){
+  const q=kw.trim().toLowerCase();
+  const list=DEALS.filter(x=>(cur==='all'||x.c===cur)&&(!q||(x.n+x.d+x.m).toLowerCase().includes(q)));
+  grid.innerHTML=list.map(x=>`<div class="card">
+    <div class="top"><h3>${x.s?'<span class="star">⭐</span>':''}${x.n}</h3><span class="tag ${x.c}">${CATNAME[x.c]}</span></div>
+    <div class="deal">${x.d}</div>
+    <div class="meta"><p>📋 ${x.m}</p></div>
+    <div class="badges">${x.b.map(b=>`<span class="badge ${b}">${BADGE[b]}</span>`).join('')}</div>
+  </div>`).join('')||'<p style="color:var(--sub);grid-column:1/-1;text-align:center;padding:40px">沒有符合的優惠，換個關鍵字試試 🔍</p>';
+  document.getElementById('count').textContent=DEALS.length;
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));
+  e.target.classList.add('on');cur=e.target.dataset.c;render();
+});
+document.getElementById('q').addEventListener('input',e=>{kw=e.target.value;render();});
+const end=new Date(2026,11,31),now=new Date(2026,11,4);
+document.getElementById('cdays').textContent=Math.round((end-now)/86400000);
+render();
+</script>
+</body>
+</html>
